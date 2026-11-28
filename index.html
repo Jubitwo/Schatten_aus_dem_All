@@ -94,7 +94,7 @@
   .merksatz::before { content: "Merke: "; font-weight: 800; }
   .hinweis { font-size: .92rem; color: var(--grau); }
   .wusstest { background: #fff6e0; border: 2px solid var(--gelb); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1rem 0; }
-  .wusstest strong:first-child { color: #9a6b00; }
+  .wusstest strong:first-child { color: #7a5400; }
 
   /* ---------- Modelle ---------- */
   .modell { background: #fff; border-radius: var(--radius); padding: 1rem; box-shadow: 0 2px 10px rgba(31,92,153,.12); margin: 1rem 0; }
@@ -183,28 +183,27 @@
 </style>
 
 
+
+
 <style id="lernoptik">
 /* ===== Lernoptik „Karoheft“ v1 – gemeinsame Gestaltung aller Lernseiten (Mathe & Physik) =====
    Farbe hat Bedeutung, auf jeder Seite gleich:
    Blau   = das, was du veränderst (Regler, Eingabe, das passende Teil im Bild)
    Orange = das, was sich dadurch ändert (Ergebnis, Textmarker)
    Grün = richtig · Rot = noch nicht richtig · Gelb = Merke
-   Schrift: Lexend (für flüssiges Lesen entwickelt). */
+   Schrift: Lexend (für flüssiges Lesen entwickelt).
+   Immer hell wie ein Heft – auch wenn das Gerät auf Dunkelmodus steht (Bilder und Kästen der Seiten sind für hell gebaut). */
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-regular.woff") format("woff");font-weight:300 449;font-display:swap}
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-medium.woff") format("woff");font-weight:450 599;font-display:swap}
 @font-face{font-family:"Lexend";src:url("lernoptik/lexend-bold.woff") format("woff");font-weight:600 900;font-display:swap}
-:root{
+:root{color-scheme:light!important;
   --lo-papier:#f5f8fc; --lo-karo:#dfe7f1; --lo-karte:#ffffff; --lo-tinte:#17212e; --lo-grau:#526173; --lo-linie:#c9d5e2;
-  --lo-blau:#1d5bd8; --lo-blau-hell:#e6eeff; --lo-orange:#e06d06; --lo-orange-hell:#fff0e0; --lo-marker:#ffd6a3;
-  --lo-gruen:#16804c; --lo-gruen-hell:#e1f3e9; --lo-rot:#c4322b; --lo-rot-hell:#fce8e5; --lo-gelb:#ffe27a; --lo-gelb-hell:#fff7d6;
+  --lo-blau:#1d5bd8; --lo-blau-hell:#e6eeff; --lo-orange:#e06d06; --lo-orange-text:#a64a00; --lo-orange-hell:#fff0e0; --lo-marker:#ffd6a3;
+  --lo-gruen:#116b3f; --lo-gruen-hell:#e1f3e9; --lo-rot:#c4322b; --lo-rot-hell:#fce8e5; --lo-gelb:#ffe27a; --lo-gelb-hell:#fff7d6;
   --lo-schrift:"Lexend","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --lo-r-klein:8px; --lo-r:14px;
   --lo-karo-muster:linear-gradient(var(--lo-karo) 1px,transparent 1px),linear-gradient(90deg,var(--lo-karo) 1px,transparent 1px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --lo-papier:#111821; --lo-karo:#1a2430; --lo-karte:#18212c; --lo-tinte:#e8eef5; --lo-grau:#9fb0c2; --lo-linie:#2d3b4b;
-  --lo-blau:#7aa7ff; --lo-blau-hell:#1a2a47; --lo-orange:#ffa24d; --lo-orange-hell:#3a2512; --lo-marker:#6b3e12;
-  --lo-gruen:#5fd39a; --lo-gruen-hell:#143223; --lo-rot:#ff8a7e; --lo-rot-hell:#3d1c19; --lo-gelb:#8a7420; --lo-gelb-hell:#2e2810;}}
 
 /* --- Schrift: eine Familie für alles, Zahlen gleich breit --- */
 body,button,input,select,textarea{font-family:var(--lo-schrift)}
@@ -241,7 +240,7 @@ input[type=number]:focus,input[type=text]:focus,input:not([type]):focus,select:f
 /* --- Bausteine, die jede Seite nutzen kann --- */
 .lo-merke{background:var(--lo-gelb-hell);border-left:6px solid var(--lo-gelb);border-radius:var(--lo-r-klein);padding:12px 16px}
 .lo-du{color:var(--lo-blau);font-weight:700}
-.lo-folge{color:var(--lo-orange);font-weight:700}
+.lo-folge{color:var(--lo-orange-text);font-weight:700}
 
 /* --- Tabellen: auf dem Handy als Karten (Spaltenname über dem Wert) --- */
 @media (max-width:600px){
@@ -266,6 +265,9 @@ body{font-family:var(--lo-schrift);font-size:17px;background-color:var(--lo-papi
 .kopf h1{color:var(--lo-tinte)!important;text-shadow:none!important}
 .kopf .sterne,.kopf canvas,.kopf .stern{display:none!important}
 h2,h3{color:var(--lo-tinte)}
+:root:not(#lo){--gruen:var(--lo-gruen)}
+.aufgaben-kopf{text-transform:none!important;letter-spacing:0!important}
+.aufgaben-kopf{background:var(--lo-tinte)!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -386,7 +388,7 @@ h2,h3{color:var(--lo-tinte)}
     <p class="hinweis">Probiere es aus: Setze im Modell den Haken beim roten Punkt und drücke „Abspielen“. Der Punkt zeigt immer zur Erde.</p>
   </div>
 
-  <span class="aufgaben-kopf">AUFGABEN</span>
+  <span class="aufgaben-kopf">Aufgaben</span>
   <div class="aufgabe">
     <span class="nr">1</span>
     <div>Erkläre, wie <b>Vollmond</b> und <b>Neumond</b> entstehen. <span class="stufe">○ leicht</span>
@@ -485,7 +487,7 @@ h2,h3{color:var(--lo-tinte)}
 
   <div class="merksatz">Die Erde dreht sich in 24 Stunden einmal um ihre Achse. Dadurch entstehen Tag und Nacht.</div>
 
-  <span class="aufgaben-kopf">AUFGABEN</span>
+  <span class="aufgaben-kopf">Aufgaben</span>
   <div class="aufgabe">
     <span class="nr">1</span>
     <div>Ergänze die Sätze. Schreibe sie danach in dein Heft. <span class="stufe">○ leicht</span>
@@ -594,7 +596,7 @@ h2,h3{color:var(--lo-tinte)}
     <strong>⚠️ Achtung:</strong> Schaue nie ohne spezielle Schutzbrille in die Sonne – auch nicht bei einer Finsternis! Deine Augen können für immer kaputt gehen.
   </div>
 
-  <span class="aufgaben-kopf">AUFGABEN</span>
+  <span class="aufgaben-kopf">Aufgaben</span>
   <div class="aufgabe">
     <span class="nr">1</span>
     <div>Beschreibe, wie eine Sonnenfinsternis entsteht. Erkläre den Unterschied zu einer Mondfinsternis. <span class="stufe">◐ mittel</span>
@@ -775,7 +777,7 @@ function zeichneMondOben(tag) {
   mOben.innerHTML = "";
   el("rect", { x: 0, y: 0, width: 520, height: 400, fill: "#fdf3d1" }, mOben);
   sonnenpfeile(mOben, 12, 95, [60, 130, 200, 270, 340]);
-  text(mOben, 12, 30, "Sonnenlicht", { "font-weight": 700, fill: "#9a6b00" });
+  text(mOben, 12, 30, "Sonnenlicht", { "font-weight": 700, fill: "#7a5400" });
   // Bahn
   el("circle", { cx: ERDE.x, cy: ERDE.y, r: BAHN, fill: "none", stroke: "#8a8a8a", "stroke-width": 1.5, "stroke-dasharray": "5 5" }, mOben);
   [0.25, 0.75, 1.25, 1.75].forEach(k => {
@@ -873,7 +875,7 @@ function zeichneErde(h) {
   eOben.innerHTML = "";
   el("rect", { x: 0, y: 0, width: 520, height: 360, fill: "#fdf3d1" }, eOben);
   sonnenpfeile(eOben, 12, 150, [90, 140, 190, 240, 290]);
-  text(eOben, 12, 40, "Sonnenlicht", { "font-weight": 700, fill: "#9a6b00" });
+  text(eOben, 12, 40, "Sonnenlicht", { "font-weight": 700, fill: "#7a5400" });
   // Erde (Ozean + Längenlinien, die sich mitdrehen)
   el("circle", { cx: EZ.x, cy: EZ.y, r: ER, fill: "#3b7dc4" }, eOben);
   const p = (h - 12) / 24 * 360;
@@ -885,7 +887,7 @@ function zeichneErde(h) {
   el("circle", { cx: EZ.x, cy: EZ.y, r: ER * 0.55, fill: "none", stroke: "rgba(255,255,255,.25)" }, eOben);
   // Nachtseite
   el("path", { d: `M ${EZ.x} ${EZ.y - ER} A ${ER} ${ER} 0 0 1 ${EZ.x} ${EZ.y + ER} Z`, fill: "rgba(8,16,40,.65)" }, eOben);
-  text(eOben, EZ.x - 92, EZ.y - ER - 12, "Tagseite", { "font-weight": 700, fill: "#9a6b00" });
+  text(eOben, EZ.x - 92, EZ.y - ER - 12, "Tagseite", { "font-weight": 700, fill: "#7a5400" });
   text(eOben, EZ.x + 22, EZ.y - ER - 12, "Nachtseite", { "font-weight": 700, fill: "#0f2347" });
   // Nordpol
   el("circle", { cx: EZ.x, cy: EZ.y, r: 4, fill: "#fff" }, eOben);
